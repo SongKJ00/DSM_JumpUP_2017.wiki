@@ -5,7 +5,7 @@
 #### 2-1-1. 두더지 표시용 LED
 <img src="https://github.com/SongKJ00/JumpUP/blob/master/MoleGame/images/moles_led.JPG" width="700" height="300"></img><br>
 #### 2-1-2. 두더지 잡기용 SWITCH
-<img src="https://github.com/SongKJ00/JumpUP/blob/master/MoleGame/images/switch_to_capture_moles.JPG" width="700" height="300"></img><br>
+<img src="https://github.com/SongKJ00/JumpUP/blob/master/MoleGame/images/switch_to_capture_moles.JPG" width="700" height="500"></img><br>
 #### 2-1-3. 포획 성공 표시 LED
 <img src="https://github.com/SongKJ00/JumpUP/blob/master/MoleGame/images/led_to_show_success.JPG" width="700" height="300"></img><br>
 #### 2-1-4. 포획 성공 표시 SPEAKER
