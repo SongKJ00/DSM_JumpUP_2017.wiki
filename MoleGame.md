@@ -15,4 +15,5 @@
 <img src="https://github.com/SongKJ00/JumpUP/blob/master/MoleGame/images/fnd_to_show_counts.JPG" width="600" height="500"></img><br>
 #### 2-2-2. 난위도 조절 SWITCH
 <img src="https://github.com/SongKJ00/JumpUP/blob/master/MoleGame/images/switch_to_upgrade_difficulty.JPG" width="700" height="300"></img><br>
-
+## 3. 스케줄
+<img src="https://github.com/SongKJ00/JumpUP/blob/master/MoleGame/schedule/schedule.JPG" width="800" height="500"></img><br>
