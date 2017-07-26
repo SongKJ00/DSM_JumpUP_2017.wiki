@@ -63,7 +63,7 @@
 ### #define __SFR_IO8(io_addr) _MMIO_BYTE((io_addr) + __SFR_OFFSET)
 은 까먹었겠지만 다시 한번 참고하자.<br><br>
 
-우리는 어쨋든 **ATmega128** 사용 시 **__SFR_OFFSET** 값이 0x20이라는 것을 알게 되었다.(다른 MCU들도 거의 0x20이다.)
+우리는 어쨋든 **ATmega128** 사용 시 **__SFR_OFFSET** 값이 0x20이라는 것을 알게 되었다.(다른 MCU들도 거의 0x20이다.)<br>
 그렇다면 **_MMIO_BYTE**는 무엇일까? 다시 **<sfr_defs.h>**를 뒤져보자.( 아직 끝나지 않았다:) )<br><br>
 
 ### #define _MMIO_BYTE(mem_addr) (*(volatile uint8_t*)(mem_addr))
@@ -72,3 +72,22 @@
 
 ### 좋다. 기승전결 중 '기승전'이 끝났다. 이제 '결'을 내보자.
 
+우리는 **DDRB = 0xFF**라는 코드를 통해 포트의 입출력 설정을 했었다.<br>
+**DDRB**가 정의된 헤더파일 **<iom128.h>**에 들어가 보니 
+<pre>#define DDRB _SFR_IO8(0x17)</pre>
+로 **DDRB**가 정의되어 있었다.<br>
+
+**_SFR_IO8**은 헤더파일 **<sfr_defs.h>**에 다음과 같이 정의되어 있었다.
+<pre>#define _SFR_IO8(io_addr) _MMIO_BYTE((io_addr) + __SFR_OFFSET)</pre><br>
+
+**__SFR_OFFSET**은 MCU와 컴파일러에 의해 컴파일 시 **0x20**이란 값으로 세팅이 되었고<br>
+**_MMIO_BYTE**는 <sfr_defs.h>에 다음과 같이 정의되어 있었다.
+<pre>#define _MMIO_BYTE(mem_addr) (*(volatile uint8_t*)mem_addr)</pre><br><br>
+
+<h1>따라서! </h1> 우리가 **DDRB = 0xFF**라고 코드를 작성한다는 것은 다음과 같다.
+<pre>(*(volatile uint8_t*)(0x17+0x20)) = 0xFF</pre>
+즉, 메모리 주소 **0x37**번지에 있는 레지스터의 값을 **0xFF**, 8개 비트를 **1**로 설정한다는 것을 의미한다.<br><br>
+
+실제로 [ATmega128 Datasheet](http://www.atmel.com/images/doc2467.pdf)을 찾아보면 **DDRB** 레지스터는 **0x37**번지에 위치한 것을 알 수 있다.<br><br>
+
+결국, 코드 내에서 **DDRB**는 **0x37**번지를 가리키는 포인터였다.
