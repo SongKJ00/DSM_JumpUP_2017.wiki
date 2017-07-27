@@ -1,0 +1,15 @@
+## 회로도
+### 메인 기능
+#### 두더지 표시용 LED
+![](https://github.com/SongKJ00/JumpUP/blob/master/MoleGame/images/moles_led.JPG)
+#### 두더지 잡기용 SWITCH
+![](https://github.com/SongKJ00/JumpUP/blob/master/MoleGame/images/switch_to_capture_moles.JPG)
+#### 포획 성공 표시 LED
+![](https://github.com/SongKJ00/JumpUP/blob/master/MoleGame/images/led_to_show_success.JPG)
+#### 포획 성공 표시 SPEAKER
+![](https://github.com/SongKJ00/JumpUP/blob/master/MoleGame/images/speaker_to_notice_success.JPG)<br><br>
+### 부가 기능
+#### 포획 개수 표시 7-segment
+![](https://github.com/SongKJ00/JumpUP/blob/master/MoleGame/images/fnd_to_show_counts.JPG)
+#### 난이도 조절 SWITCH
+<img src = "https://github.com/SongKJ00/JumpUP/blob/master/MoleGame/images/switch_to_upgrade_difficulty.JPG" width = "500" height = "300"></img>
